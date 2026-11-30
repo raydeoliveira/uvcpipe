@@ -1,5 +1,11 @@
 # Changelog — uvcpipe
 
+## 0.3.0 — 2026-11-30
+- **Linux `GLIBC <= 2.36` Compatibility (`STW-027`)**: Pinned Linux CI release builds to `ubuntu-22.04` (glibc 2.35) and added a post-build `objdump -T` check failing if any `GLIBC_` symbol exceeds `2.36`, ensuring out-of-the-box execution on Debian 12 (`bookworm`), Debian 13 (`trixie`), and Ubuntu 22.04+.
+- **License Cache v2 & Release Build Guard**: Added pure C17 FIPS 180-4 `sha256.c` and `license_cache.c` binding cached `license.json` grants (`schema: 2`) to `key_sha256` and the Polar activation ID with `status == "granted"`, unexpired `expires_at`, and `validated_at` bounds; moved test-only Polar overrides behind `-DUVCPIPE_TEST_HOOKS` with a `Makefile` `release` check rejecting test hooks in release binaries.
+- **Capture Selection & Hardware Safety Hardening**: Added `capture_select.c` to prefer known HDMI capture dongles or external USB cameras while never auto-selecting built-in or virtual cameras; added `serial_guard_posix.c` (TTY-only checks, exclusive serial lock, bounded drain) and `hid_link.c` (ACK-checked CH9329 I/O with noise resync, `verified` flag, and confirmed release-all bursts).
+- **MCP Cancel Pre-emption, Viewer & CLI Polish**: Added `mcp_session.c` and `stdin_{posix,win32}.c` to preempt running HID holds on MCP cancel/release without dropping queued lines; extracted strict loopback `Host`/`Origin` validation (`viewer_req.c`), UTF-8 sanitization in `strbuf.c`, unified CLI help/allowed-values (`cli_help.c`), checksum-verified `Dockerfile`, and expanded unit (`unit_m8`–`unit_m11`) and Python integration suites.
+
 ## 0.2.0 — 2026-11-24
 - **Free Core Expansion ("Free Eyes, Paid Hands")**: `capture`, `view` (localhost MJPEG KVM viewer), `uvcpipe mcp` startup, `uvcpipe_probe`, `uvcpipe_capture_frame`, `uvcpipe_hid_release_all`, and all `dry_run: true` HID previews now run without a license key; Commercial Pro (`$19` one-time, `UVCP` prefix) is required only for live CH9329 HID writes (`key`, `type`, `mouse`, and MCP `dry_run: false`).
 - **In-CLI Upgrade & Conversion Links**: `LICENSE_REQUIRED` (`exit 5`) and `uvcpipe license status` messages now surface the live Polar checkout URL directly, alongside a `~$20` MS2109/MS2130 + CH9329 BOM, 10-second `claude mcp add` quickstart, and GitHub hardware-report issue templates.

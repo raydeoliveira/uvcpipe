@@ -6,7 +6,7 @@ Clean-room C17 CLI, localhost live MJPEG viewer, and stdio MCP server turning a 
 
 **Free local HDMI capture and viewing.** Capture frames from a USB UVC dongle or simulation, open the localhost MJPEG viewer, and use read-only MCP tools, HID previews or emergency release without a key. Upgrade to the one-time USD $19 Pro license (up to three devices) to send live keyboard and mouse input over the optional CH9329 cable from the CLI or MCP. The license covers original v0.2.0 downloads, including copies containing the older terms. [UVCpipe license](LICENSE)
 
-Measured stripped release sizes: **230,528 bytes (~225 KB)** on macOS `arm64` (**19.45 ms** avg cold start), **207,056 bytes (~202 KB)** on Linux `x86_64`, and **199,168 bytes (~195 KB)** on Windows `x86_64`, with zero runtime dependencies.
+Measured stripped release sizes: **249,056 bytes (~243 KB)** on macOS `arm64`, **228,256 bytes (~223 KB)** on Linux `x86_64`, and **224,768 bytes (~220 KB)** on Windows `x86_64`, with zero runtime dependencies.
 
 ## ~$20 Hardware Bill of Materials
 
@@ -15,7 +15,7 @@ Measured stripped release sizes: **230,528 bytes (~225 KB)** on macOS `arm64` (*
 
 ## Try HDMI capture without a dongle
 
-Install UVCpipe on the computer where you will connect the capture dongle. On Apple Silicon macOS or x86_64 Linux, use Homebrew. Windows x86_64 users can extract `uvcpipe.exe` from the [release archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.2.0/uvcpipe-0.2.0-windows-x86_64.zip).
+Install UVCpipe on the computer where you will connect the capture dongle. On Apple Silicon macOS or x86_64 Linux, use Homebrew. Windows x86_64 users can extract `uvcpipe.exe` from the [release archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip).
 
 ```sh
 brew install raydeoliveira/tap/uvcpipe
@@ -42,14 +42,14 @@ Connect Claude Code, Cursor, Codex, or Antigravity with zero license required to
 claude mcp add uvcpipe -- uvcpipe mcp
 ```
 
-Claude Desktop on Apple Silicon can open the [v0.2.0 desktop bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.2.0/uvcpipe-0.2.0-macos-arm64.mcpb). Other clients can use the [configuration examples](packaging/mcp-configs.json).
+Claude Desktop on Apple Silicon can open the [v0.3.0 desktop bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.mcpb). Other clients can use the [configuration examples](packaging/mcp-configs.json).
 
 ## Free Core vs. $19 Pro vs. Alternatives
 
 | Tool | Hardware + SW Cost | Target Control Scope | Scriptable `--json` + MCP | Binary Footprint |
 |---|---|---|---|---|
-| **uvcpipe Free Core** | ~$15–$20 cables + **$0** | `probe`, HDMI `capture`, `view` MJPEG KVM, `--dry-run` HID, `release-all`, free capture/dry-run `mcp` | Yes (`--describe`, MCP `2025-03-26`) | ~194–225 KB C17 |
-| **uvcpipe Pro** | ~$20 cables + **$19 one-time** | Adds live CH9329 `key`, `type`, `mouse` & MCP `dry_run: false` (3 devices, 14d offline cache) | Yes (same single binary) | ~194–225 KB C17 |
+| **uvcpipe Free Core** | ~$15–$20 cables + **$0** | `probe`, HDMI `capture`, `view` MJPEG KVM, `--dry-run` HID, `release-all`, free capture/dry-run `mcp` | Yes (`--describe`, MCP `2025-03-26`) | ~220–243 KB C17 |
+| **uvcpipe Pro** | ~$20 cables + **$19 one-time** | Adds live CH9329 `key`, `type`, `mouse` & MCP `dry_run: false` (3 devices, 14d offline cache) | Yes (same single binary) | ~220–243 KB C17 |
 | Dedicated IP-KVM Box | $90–$300 hardware | Web UI / VNC / ATX hardware appliance | Rare / proprietary HTTP | Separate Linux SBC |
 | OBS / `ffplay` | ~$15 capture dongle | Desktop GUI video preview only (no HID or MCP) | No CLI/HID/MCP | ~100+ MB + deps |
 
@@ -61,17 +61,17 @@ brew install raydeoliveira/tap/uvcpipe
 brew uninstall uvcpipe
 ```
 
-### Checksum-Verified Release Archives (`v0.2.0`)
-Download from [GitHub Releases](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.2.0) and verify with `SHA256SUMS.txt`:
-- **macOS `arm64`**: `uvcpipe-0.2.0-macos-arm64.tar.gz` and one-click Claude Desktop bundle `uvcpipe-0.2.0-macos-arm64.mcpb`
+### Checksum-Verified Release Archives (`v0.3.0`)
+Download from [GitHub Releases](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0) and verify with `SHA256SUMS.txt`:
+- **macOS `arm64`**: `uvcpipe-0.3.0-macos-arm64.tar.gz` and one-click Claude Desktop bundle `uvcpipe-0.3.0-macos-arm64.mcpb`
   ```bash
-  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.2.0/uvcpipe-0.2.0-macos-arm64.tar.gz
-  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.2.0/SHA256SUMS.txt
+  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.tar.gz
+  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt
   shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-  tar -xzf uvcpipe-0.2.0-macos-arm64.tar.gz
+  tar -xzf uvcpipe-0.3.0-macos-arm64.tar.gz
   ```
-- **Linux `x86_64`**: `uvcpipe-0.2.0-linux-x86_64.tar.gz` (includes [99-uvcpipe.rules](packaging/udev/99-uvcpipe.rules) for non-root `/dev/video*` & `/dev/ttyUSB*` access)
-- **Windows `x86_64`**: `uvcpipe-0.2.0-windows-x86_64.zip` (`uvcpipe.exe`, MSYS2 UCRT64 static C runtime + Media Foundation)
+- **Linux `x86_64`**: `uvcpipe-0.3.0-linux-x86_64.tar.gz` (includes [99-uvcpipe.rules](packaging/udev/99-uvcpipe.rules) for non-root `/dev/video*` & `/dev/ttyUSB*` access)
+- **Windows `x86_64`**: `uvcpipe-0.3.0-windows-x86_64.zip` (`uvcpipe.exe`, MSYS2 UCRT64 static C runtime + Media Foundation)
 
 ### Build from a source checkout
 

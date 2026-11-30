@@ -1,6 +1,6 @@
 # uvcpipe (`uvcpipe`)
 
-> Clean-room C17 cross-platform (macOS, Linux, Windows) USB UVC HDMI capture, localhost live MJPEG KVM viewer, CH9329 serial HID controller, and stdio MCP server (230,528 bytes on macOS arm64; 207,056 bytes on Linux x86_64; 199,168 bytes on Windows x86_64).
+> Clean-room C17 cross-platform (macOS, Linux, Windows) USB UVC HDMI capture, localhost live MJPEG KVM viewer, CH9329 serial HID controller, and stdio MCP server (249,056 bytes on macOS arm64; 228,256 bytes on Linux x86_64; 224,768 bytes on Windows x86_64).
 
 ## Capabilities
 - **UVC HDMI Capture & Live Viewer ("Free Core Eyes")**: `probe` (AVFoundation / V4L2 / Media Foundation), `capture` (`--format jpeg|ppm|base64`, `--out` atomic `lstat`-guarded writes), and `view` (`127.0.0.1` HTTP/1.1 `/`, `/stream.mjpeg`, `/frame.jpg`, `/status.json`, `--port 0`, `Host`/`Origin` `403` DNS-rebinding guard, CSP, `nosniff`), plus `--sim` and `--fixture` modes.

@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/uvcpipe",
   "title": "uvcpipe",
   "description": "Bare-metal BIOS/OS KVM eyes & hands: USB UVC HDMI capture (MS2109/MS2130) + CH9329 HID MCP server.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://github.com/raydeoliveira/uvcpipe",
   "repository": {
     "url": "https://github.com/raydeoliveira/uvcpipe",
@@ -12,28 +12,22 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.2.0/uvcpipe-0.2.0-macos-arm64.mcpb",
-      "version": "0.2.0",
-      "fileSha256": "55d2948a5ab9d051c0ecd3988b4deaa778e2f5c74e692ed83d6f3540d21e34e9",
+      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.mcpb",
+      "version": "0.3.0",
+      "fileSha256": "3620a851c4f8973997288ed984c9a0a4ca1dc39f73d70993a897e076a3b1de3f",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "UVCPIPE_LICENSE_KEY",
-          "description": "Optional Polar.sh Commercial Pro key unlocking live CH9329 HID writes (dry_run: false); capture and probe work free.",
+          "description": "Optional Polar.sh Pro key for live CH9329 keyboard/mouse writes (dry_run: false); activated once on first use. Capture, probe and dry-run work without it.",
           "isRequired": false,
           "isSecret": true
         },
         {
           "name": "UVCPIPE_CONFIG_DIR",
           "description": "Optional directory containing license.json for cached live HID Pro activation.",
-          "isRequired": false,
-          "isSecret": false
-        },
-        {
-          "name": "UVCPIPE_POLAR_API_URL",
-          "description": "Optional Polar.sh API base URL override (HTTPS or loopback HTTP only) for license activation and validation.",
           "isRequired": false,
           "isSecret": false
         },

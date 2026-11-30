@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
-ARG UVCPIPE_VERSION=0.2.0
-ARG UVCPIPE_LINUX_SHA256=169aee7f67e833e1ee189e28f67e71761719926943b17eb78058fba7ceedc13c
+ARG UVCPIPE_VERSION=0.3.0
+ARG UVCPIPE_LINUX_SHA256=193480a669edae1ef15348e290822b01c4e7c8658aee3d002db52365316197ca
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
