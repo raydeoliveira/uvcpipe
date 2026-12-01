@@ -114,5 +114,7 @@ Run `uvcpipe --describe` or inspect [SKILL.md](SKILL.md) for JSON schemas. Exit 
 
 ## License & Security
 
-- License: [LICENSE](LICENSE) (Free Core Eyes + `$19` Pro Live HID via [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c); `-DOSS_EDITION` compile switch unlocks all capabilities offline)
+- License: [LICENSE](COMMERCIAL_LICENSE.md) (Free Core Eyes + `$19` Pro Live HID via [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c); `-DOSS_EDITION` compile switch unlocks all capabilities offline)
 - Security policy: [SECURITY.md](SECURITY.md)
+
+Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
