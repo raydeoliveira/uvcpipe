@@ -1,10 +1,12 @@
 # uvcpipe
 
+[![raydeoliveira/uvcpipe MCP server](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe)
+
 > **Product Hub:** [raymonddeoliveira.com/software#uvcpipe](https://www.raymonddeoliveira.com/software#uvcpipe) · **Buy Pro Live HID ($19):** [Polar Checkout](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) · **Glama MCP:** [glama.ai/mcp/servers/raydeoliveira/uvcpipe](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe) · **Official MCP Registry:** [io.github.raydeoliveira/uvcpipe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/uvcpipe) · **Free Core:** `brew install raydeoliveira/tap/uvcpipe`
 
 Clean-room C17 CLI, localhost live MJPEG viewer, and stdio MCP server turning a ~$15 USB UVC HDMI capture dongle (MS2109/MS2130, ShadowCast, Cam Link) and a ~$5 CH9329 USB-serial HID cable into bare-metal BIOS and OS eyes and hands across macOS, Linux, and Windows.
 
-**Free local HDMI capture and viewing.** Capture frames from a USB UVC dongle or simulation, open the localhost MJPEG viewer, and use read-only MCP tools, HID previews or emergency release without a key. Upgrade to the one-time USD $19 Pro license (up to three devices) to send live keyboard and mouse input over the optional CH9329 cable from the CLI or MCP. The license covers original v0.2.0 downloads, including copies containing the older terms. [UVCpipe license](LICENSE)
+**Free local HDMI capture and viewing.** Capture frames from a USB UVC dongle or simulation, open the localhost MJPEG viewer, and use read-only MCP tools, HID previews or emergency release without a key. Upgrade to the one-time USD $19 Pro license (up to three devices) to send live keyboard and mouse input over the optional CH9329 cable from the CLI or MCP. The license covers original v0.2.0 downloads, including copies containing the older terms. [UVCpipe commercial license](COMMERCIAL_LICENSE.md)
 
 Measured stripped release sizes: **249,056 bytes (~243 KB)** on macOS `arm64`, **228,256 bytes (~223 KB)** on Linux `x86_64`, and **224,768 bytes (~220 KB)** on Windows `x86_64`, with zero runtime dependencies.
 
@@ -114,7 +116,6 @@ Run `uvcpipe --describe` or inspect [SKILL.md](SKILL.md) for JSON schemas. Exit 
 
 ## License & Security
 
-- License: [LICENSE](COMMERCIAL_LICENSE.md) (Free Core Eyes + `$19` Pro Live HID via [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c); `-DOSS_EDITION` compile switch unlocks all capabilities offline)
+- License: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Free Core Eyes + `$19` Pro Live HID via [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c); `-DOSS_EDITION` compile switch unlocks all capabilities offline)
+- Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository: [MIT License](LICENSE)
 - Security policy: [SECURITY.md](SECURITY.md)
-
-Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
