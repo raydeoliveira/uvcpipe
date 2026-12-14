@@ -1,13 +1,18 @@
 # uvcpipe (`uvcpipe`)
 
-> Clean-room C17 cross-platform (macOS, Linux, Windows) USB UVC HDMI capture, localhost live MJPEG KVM viewer, CH9329 serial HID controller, and stdio MCP server (249,056 bytes on macOS arm64; 228,256 bytes on Linux x86_64; 224,768 bytes on Windows x86_64).
+> Clean-room C17 cross-platform (macOS, Linux, Windows) USB UVC HDMI capture, localhost live MJPEG KVM viewer, CH9329 serial HID controller, and stdio MCP server (249,024 bytes on macOS arm64; 228,256 bytes on Linux x86_64; 224,768 bytes on Windows x86_64).
 
 ## Capabilities
 - **UVC HDMI Capture & Live Viewer ("Free Core Eyes")**: `probe` (AVFoundation / V4L2 / Media Foundation), `capture` (`--format jpeg|ppm|base64`, `--out` atomic `lstat`-guarded writes), and `view` (`127.0.0.1` HTTP/1.1 `/`, `/stream.mjpeg`, `/frame.jpg`, `/status.json`, `--port 0`, `Host`/`Origin` `403` DNS-rebinding guard, CSP, `nosniff`), plus `--sim` and `--fixture` modes.
 - **CH9329 Serial HID Control ("Hands")**: `key` (Page `0x07` BIOS keys F1-F12/Del/Esc/Enter/Arrows + modifiers), `type` (US-ASCII), `mouse` (`--abs x,y --screen w,h` or `--rel dx,dy`, `--button`, `--wheel`, auto button press-hold-release), and `release-all` (`restore`) with probe-before-write, `--dry-run` zero-TX packet preview, non-TTY `--yes` gate, monotonic sleep waits, and `SIGINT`/`SIGTERM` release-all cleanup.
-- **AI-Agent Native**: `--describe` capability JSON (`9` commands, `30` flags), `--json` envelope (`schema_version: 1`), deterministic exit codes (`0..5, 130`), `SKILL.md` (`name: uvcpipe`), `server.json` (`io.github.raydeoliveira/uvcpipe`), `glama.json`, and stdio JSON-RPC 2.0 `uvcpipe mcp` (`2025-03-26` / `2024-11-05`, tool annotations, `dry_run: true` default).
+- `uvcpipe --describe` lists the 9 commands, 30 flags and supported MCP versions. `uvcpipe mcp` speaks JSON-RPC 2.0 over stdio. Key, type and mouse default to preview. Emergency release is live by default. Use `uvcpipe mcp --dry-run` to preview all HID calls.
 
 ## Install & Licensing
-- Homebrew: `brew install raydeoliveira/tap/uvcpipe` (macOS arm64 & Linux x86_64) or release archives (`.tar.gz`, `.mcpb`, `.zip` + `99-uvcpipe.rules` udev rules).
+- Run `brew install raydeoliveira/tap/uvcpipe` on macOS arm64 or Linux x86_64. Choose Homebrew revision `0.3.0_1` or a v0.3.0 download marked `macos14` on Mac. Both target macOS 14.0. The original v0.3.0 Mac files require 27.2.
 - Free Core (no license required): `probe`, `capture`, `view`, `release-all`/`restore`, `license`, `--dry-run` HID previews, read-only/dry-run `mcp`, `--describe`, `--help`, `--version`.
-- Commercial Pro (`$19` one-time at https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c, `uvcpipe license activate --key <KEY>`, `UVCPIPE_LICENSE_KEY`, `UVCPIPE_POLAR_API_URL`, `license.json` in `UVCPIPE_CONFIG_DIR` or `~/.config/uvcpipe`, or `-DOSS_EDITION` via `make OSS=1`): live (`!dry_run`) `key`/`type`/`mouse` CLI writes and MCP `dry_run: false` HID writes.
+- [Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) costs $19 once for live key, type and mouse input. Activate once with `uvcpipe license activate --json` using a privately supplied `UVCPIPE_LICENSE_KEY`. Omit `UVCPIPE_LICENSE_KEY` for free use or an existing activation.
+
+## First frame
+- [Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) and [agent workflow](https://github.com/raydeoliveira/uvcpipe/blob/main/SKILL.md).
+- Run `uvcpipe probe --sim --json` and `uvcpipe view --sim --port 0 --json`. Open `data.url` on the host computer.
+- For an MCP demo, launch `uvcpipe mcp --sim --dry-run` and call `uvcpipe_capture_frame` with `{"sim":true,"width":160,"height":90}`.

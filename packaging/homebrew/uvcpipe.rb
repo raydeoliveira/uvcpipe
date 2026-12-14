@@ -3,12 +3,13 @@ class Uvcpipe < Formula
   homepage "https://github.com/raydeoliveira/uvcpipe"
   version "0.3.0"
   license :cannot_represent
+  revision 1
 
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.tar.gz"
-    sha256 "25bc055a7ce0f129095f11d9af2793cbd897d9629f8c0486f3f384650bbce354"
+    url "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.tar.gz"
+    sha256 "811c98eb9ce911d94e14bbf7c0441064c05764b9bd20ce132f15c19b4bf993a9"
   end
 
   on_linux do
@@ -20,20 +21,19 @@ class Uvcpipe < Formula
   def install
     bin.install "uvcpipe"
     doc.install "README.md", "LICENSE", "SECURITY.md", "SKILL.md", "server.json", "mcp-configs.json"
+    doc.install "docs" if Dir.exist?("docs")
     pkgshare.install "99-uvcpipe.rules" if File.exist?("99-uvcpipe.rules")
   end
 
   def caveats
     <<~EOS
-      Free Core ("Eyes", no license needed):
-        uvcpipe probe --json
-        uvcpipe capture --sim --format jpeg --out /tmp/frame.jpg --json
-        uvcpipe view --sim --port 0 --json
-        uvcpipe mcp --sim --dry-run
+      Try the viewer without hardware or a license key.
+        uvcpipe view --sim --port 0
+      Open the printed address on this computer. Press Ctrl+C to stop.
 
-      Unlock Pro Live CH9329 HID Writes ($19 one-time):
-        https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c
-        uvcpipe license activate --key UVCP-XXXX-XXXX-XXXX --json
+      To find your HDMI capture card, run uvcpipe probe --json.
+      Capture is free. Live CH9329 keyboard and mouse input costs $19 once.
+      https://www.raymonddeoliveira.com/software/uvcpipe
     EOS
   end
 

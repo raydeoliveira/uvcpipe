@@ -1,5 +1,11 @@
 # Changelog — uvcpipe
 
+## 0.3.0 Mac packaging revision 1
+
+- The Apple Silicon CLI and Claude Desktop bundle marked `macos14` target macOS 14.0. The original v0.3.0 files require 27.2. Homebrew revision `0.3.0_1` selects the rebuild on Mac. Linux and Windows downloads are unchanged.
+- Use `SHA256SUMS-macos14.txt` to verify either new file. The binary still reports 0.3.0. The simulated viewer and CLI were exercised on macOS 27.3. Physical hardware and execution on macOS 14 remain unverified.
+- Client examples no longer set a placeholder license key that can mask an existing activation.
+
 ## 0.3.0 — 2026-11-30
 - **Linux `GLIBC <= 2.36` Compatibility (`STW-027`)**: Pinned Linux CI release builds to `ubuntu-22.04` (glibc 2.35) and added a post-build `objdump -T` check failing if any `GLIBC_` symbol exceeds `2.36`, ensuring out-of-the-box execution on Debian 12 (`bookworm`), Debian 13 (`trixie`), and Ubuntu 22.04+.
 - **License Cache v2 & Release Build Guard**: Added pure C17 FIPS 180-4 `sha256.c` and `license_cache.c` binding cached `license.json` grants (`schema: 2`) to `key_sha256` and the Polar activation ID with `status == "granted"`, unexpired `expires_at`, and `validated_at` bounds; moved test-only Polar overrides behind `-DUVCPIPE_TEST_HOOKS` with a `Makefile` `release` check rejecting test hooks in release binaries.

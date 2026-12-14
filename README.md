@@ -1,121 +1,130 @@
-# uvcpipe
+# UVCpipe · HDMI capture and local USB KVM
 
-[![raydeoliveira/uvcpipe MCP server](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe)
+UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 Linux PC or x86_64 Windows PC. You can see a second computer’s boot screen even before its operating system starts.
 
-> **Product Hub:** [raymonddeoliveira.com/software#uvcpipe](https://www.raymonddeoliveira.com/software#uvcpipe) · **Buy Pro Live HID ($19):** [Polar Checkout](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) · **Glama MCP:** [glama.ai/mcp/servers/raydeoliveira/uvcpipe](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe) · **Official MCP Registry:** [io.github.raydeoliveira/uvcpipe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/uvcpipe) · **Free Core:** `brew install raydeoliveira/tap/uvcpipe`
+[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Downloads](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0) · [MCP client setup](#connect-an-mcp-client)
 
-Clean-room C17 CLI, localhost live MJPEG viewer, and stdio MCP server turning a ~$15 USB UVC HDMI capture dongle (MS2109/MS2130, ShadowCast, Cam Link) and a ~$5 CH9329 USB-serial HID cable into bare-metal BIOS and OS eyes and hands across macOS, Linux, and Windows.
+| Task | What you need | Cost for UVCpipe |
+| --- | --- | --- |
+| Save a test image or try the viewer | Just the CLI in simulation mode | Free |
+| Save a real frame, watch live video or let an MCP client inspect the display | A UVC HDMI capture card and camera access on the host | Free |
+| Preview keyboard and mouse packets | The CLI or an MCP client in dry-run mode | Free |
+| Send real key presses or mouse movements | A CH9329 USB-serial HID cable and serial access | [Pro, $19 once](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) |
 
-**Free local HDMI capture and viewing.** Capture frames from a USB UVC dongle or simulation, open the localhost MJPEG viewer, and use read-only MCP tools, HID previews or emergency release without a key. Upgrade to the one-time USD $19 Pro license (up to three devices) to send live keyboard and mouse input over the optional CH9329 cable from the CLI or MCP. The license covers original v0.2.0 downloads, including copies containing the older terms. [UVCpipe commercial license](COMMERCIAL_LICENSE.md)
+The viewer only displays video on the host computer. It has no remote login or power controls. A capture card alone can’t send keystrokes.
 
-Measured stripped release sizes: **249,056 bytes (~243 KB)** on macOS `arm64`, **228,256 bytes (~223 KB)** on Linux `x86_64`, and **224,768 bytes (~220 KB)** on Windows `x86_64`, with zero runtime dependencies.
+## Get a picture without hardware
 
-## ~$20 Hardware Bill of Materials
-
-1. **Video Capture ("Eyes") — ~$10–$15**: Any USB 2.0/3.0 UVC HDMI capture dongle based on **MS2109** / **MS2130** (or Genki ShadowCast, Elgato Cam Link). Connect target machine HDMI out → capture dongle → host USB port.
-2. **Keyboard & Mouse Cable ("Hands") — ~$5**: A **CH9329** USB-to-USB HID serial bridge cable (default Mode 0 `0x57 0xAB` @ `9600`–`115200` baud). Connect serial end to host USB (`/dev/cu.usbserial-*`, `/dev/ttyUSB0`, `COMx`) and HID USB-A end to target BIOS/PC.
-
-## Try HDMI capture without a dongle
-
-Install UVCpipe on the computer where you will connect the capture dongle. On Apple Silicon macOS or x86_64 Linux, use Homebrew. Windows x86_64 users can extract `uvcpipe.exe` from the [release archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip).
+**Mac or Linux with Homebrew**
 
 ```sh
 brew install raydeoliveira/tap/uvcpipe
+```
+
+On Apple Silicon, Homebrew revision `0.3.0_1` targets macOS 14.0. If you already have the original build, run `brew update` and `brew upgrade raydeoliveira/tap/uvcpipe`. The original v0.3.0 Mac downloads require macOS 27.2. Choose the files marked `macos14` for the rebuild.
+
+**Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
+
+In a new folder, run these commands to generate a test card locally. No license key is needed.
+
+```sh
 uvcpipe probe --sim --json
+uvcpipe capture --sim --width 160 --height 90 --format jpeg --out preview.jpg --json
 ```
 
-Look for `sim-uvc-0` in `data.uvc_devices`. To capture a 160 × 90 test image, run `uvcpipe capture --sim --width 160 --height 90 --format base64 --json`. The image is in `data.data_base64`. Both checks run locally and require no license key.
+Look for `sim-uvc-0` in `data.uvc_devices`. Open `preview.jpg` to see the color bars. This is the v0.3.0 result on Apple Silicon.
 
-Simulated HDMI capture from UVCpipe v0.2.0, 160 × 90 pixels.
+![Simulated 160 by 90 HDMI test card with vertical color bars](docs/simulated-hdmi-160x90.jpg)
 
-![Simulated HDMI test frame with vertical color bars](docs/simulated-hdmi-160x90.jpg)
+```json
+{"schema_version":1,"ok":true,"command":"capture","data":{"format":"jpeg","width":160,"height":90,"bytes":5353,"device_id":"sim-uvc-0","sim":true,"out_path":"preview.jpg"},"error":null}
+```
 
-To give your agent the CLI instructions, install the [UVCpipe skill](SKILL.md) from your project directory. Ask it to run `uvcpipe probe --sim --json` to list the simulated device.
+For the browser viewer, run this command and open the printed `http://127.0.0.1` address, including its port. Press Ctrl+C in the terminal to stop.
 
 ```sh
-npx skills add raydeoliveira/uvcpipe
+uvcpipe view --sim --port 0
 ```
 
-## Connect an MCP client
+The simulation tests the software. Your first real frame is the check that the card works.
 
-Connect Claude Code, Cursor, Codex, or Antigravity with zero license required to inspect devices, capture target HDMI frames, and preview `--dry-run` keystrokes:
+## Connect an HDMI capture card
 
-```bash
-claude mcp add uvcpipe -- uvcpipe mcp
+1. Connect the target computer’s HDMI output to the capture card’s HDMI input. Plug the USB end into the host running UVCpipe.
+2. Run `uvcpipe probe --json`. Find the card by name under `data.uvc_devices`. Copy its `device_id`.
+3. Replace `CARD_ID` below with that value, keeping the quotes. These commands read from the selected device. The first saves a frame. The second shows the live feed.
+
+```sh
+uvcpipe capture --device "CARD_ID" --format jpeg --out screen.jpg --json
+uvcpipe view --device "CARD_ID" --port 0
 ```
 
-Claude Desktop on Apple Silicon can open the [v0.3.0 desktop bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.mcpb). Other clients can use the [configuration examples](packaging/mcp-configs.json).
+| Symptom | Next check |
+| --- | --- |
+| No card or exit 3 | Reconnect USB, close other capture apps and probe again. A device ID can change after reconnection. |
+| Permission denied or exit 4 | Allow camera access for the host app on Mac or Windows. On Linux, check access to the card’s `/dev/video*` node. For a file error, use a fresh writable folder and avoid symlinks. |
+| The card appears but the picture is blank | Check the HDMI input and confirm the target drives the selected output. Try a resolution supported by the card, setting both `--width` and `--height`. |
+| An MCP client can’t find the CLI | Set the command to the full path from `command -v uvcpipe` or `where.exe uvcpipe`. Restart the client. |
 
-## Free Core vs. $19 Pro vs. Alternatives
+## Preview a key before buying Pro
 
-| Tool | Hardware + SW Cost | Target Control Scope | Scriptable `--json` + MCP | Binary Footprint |
-|---|---|---|---|---|
-| **uvcpipe Free Core** | ~$15–$20 cables + **$0** | `probe`, HDMI `capture`, `view` MJPEG KVM, `--dry-run` HID, `release-all`, free capture/dry-run `mcp` | Yes (`--describe`, MCP `2025-03-26`) | ~220–243 KB C17 |
-| **uvcpipe Pro** | ~$20 cables + **$19 one-time** | Adds live CH9329 `key`, `type`, `mouse` & MCP `dry_run: false` (3 devices, 14d offline cache) | Yes (same single binary) | ~220–243 KB C17 |
-| Dedicated IP-KVM Box | $90–$300 hardware | Web UI / VNC / ATX hardware appliance | Rare / proprietary HTTP | Separate Linux SBC |
-| OBS / `ffplay` | ~$15 capture dongle | Desktop GUI video preview only (no HID or MCP) | No CLI/HID/MCP | ~100+ MB + deps |
+This simulates pressing and releasing F2. It sends zero packets. Look for `"tx_packets_written":0` and the two planned frames in `data.planned_packets`.
 
-## Install & Uninstall
-
-### Homebrew (macOS arm64 & Linux x86_64)
-```bash
-brew install raydeoliveira/tap/uvcpipe
-brew uninstall uvcpipe
-```
-
-### Checksum-Verified Release Archives (`v0.3.0`)
-Download from [GitHub Releases](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0) and verify with `SHA256SUMS.txt`:
-- **macOS `arm64`**: `uvcpipe-0.3.0-macos-arm64.tar.gz` and one-click Claude Desktop bundle `uvcpipe-0.3.0-macos-arm64.mcpb`
-  ```bash
-  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.tar.gz
-  curl -fsSLO https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt
-  shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-  tar -xzf uvcpipe-0.3.0-macos-arm64.tar.gz
-  ```
-- **Linux `x86_64`**: `uvcpipe-0.3.0-linux-x86_64.tar.gz` (includes [99-uvcpipe.rules](packaging/udev/99-uvcpipe.rules) for non-root `/dev/video*` & `/dev/ttyUSB*` access)
-- **Windows `x86_64`**: `uvcpipe-0.3.0-windows-x86_64.zip` (`uvcpipe.exe`, MSYS2 UCRT64 static C runtime + Media Foundation)
-
-### Build from a source checkout
-
-The public repository distributes release binaries and client configuration. The following commands apply to a separate checkout containing the UVCpipe Makefile.
-
-```bash
-make release               # Commercial build (.build/uvcpipe)
-make release OSS=1         # Open-source build (-DOSS_EDITION)
-make test                  # ASan + UBSan C, Polar E2E, and CLI/MCP suites
-```
-
-## Quick Start (CLI & Live Viewer)
-
-Free Core — inspect devices, capture an HDMI frame, start the loopback KVM viewer, and preview HID hex packets:
-```bash
-uvcpipe probe --json
-uvcpipe capture --width 1280 --height 720 --format jpeg --out /tmp/bios.jpg --json
-uvcpipe view --port 0 --json
+```sh
 uvcpipe key --keys f2 --sim --dry-run --json
 ```
 
-Unlock Pro live HID keyboard/mouse writes (`$19` one-time at [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c)):
-```bash
-uvcpipe license activate --key UVCP-XXXX-XXXX-XXXX --json
-uvcpipe key --keys f2 --port /dev/ttyUSB0 --yes --json
+For real input, connect the CH9329 serial side to the host and the HID side to the target. Confirm the correct serial port before using `uvcpipe probe --port "SERIAL_PORT" --json`. This sends a device information request. Check for `verified: true` and `usb_connected: true` in `data.hid_devices`. UVCpipe expects Mode 0 at 9600 baud by default.
+
+[Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) covers up to three activations. With your key supplied privately through `UVCPIPE_LICENSE_KEY`, run `uvcpipe license activate --json`, then `uvcpipe license status --json`. Keep keys out of chat and client configs. Cached activation works offline for up to 14 days.
+
+For a live key press, check the target screen first. Use `uvcpipe key --help` to choose a key and specify the verified serial port. A key press can change what happens on the target. An emergency release clears held inputs but can’t undo an action.
+
+## Connect an MCP client
+
+To try Claude Code with simulated devices and input previews, install the CLI and run this command.
+
+```sh
+claude mcp add uvcpipe -- uvcpipe mcp --sim --dry-run
 ```
 
-## Safety & Honest Limits
+Ask the agent to call `uvcpipe_capture_frame` with `{"sim":true,"width":160,"height":90}`. Expect the same color bars. The server uses `--sim` as a default. A client can request real capture with `"sim":false` and send frames to its model provider. Check the display for sensitive content first. Keep `--dry-run` to force all HID calls to preview, even emergency release.
 
-1. **Probe Before Write**: Live HID commands verify `CMD_GET_INFO` before transmitting key or mouse packets.
-2. **Non-TTY Guard & Dry-Run**: Live `key`, `type`, `mouse`, and `release-all` exit `2` on non-TTY `stdin` without `--yes` or `--dry-run`. MCP HID tools default `dry_run` to `true`; `mouse --button <btn>` sends press, interruptible monotonic hold, and button-release automatically.
-3. **Symlink, Reparse & DNS-Rebinding Guards**: Snapshot `--out` and `license.json` reads check `lstat()` (`FILE_ATTRIBUTE_REPARSE_POINT` on Windows) and exit `4` on symlinks. `view` binds only to `127.0.0.1`/`localhost` with an `8192`-byte header cap, `300 ms` deadline, `Host`/`Origin` `403` filter, `nosniff`, and CSP.
-4. **Signal Cleanup & Hardware Scope**: `SIGINT`/`SIGTERM` aborts serial/V4L2 waits cleanly, releases held CH9329 inputs, and exits `130`. macOS/Linux/Windows CI verifies ASan+UBSan suites, loopback Polar E2E, PTY signal cleanup, and `89/89` `--sim`/`--fixture` E2E tests; physical capture/HID exchanges require attached hardware and OS camera/serial permissions (`exit 4` on macOS TCC deny / Linux `EACCES` / Windows `E_ACCESSDENIED`).
+[Client configurations](https://github.com/raydeoliveira/uvcpipe/blob/main/packaging/mcp-configs.json) include Claude Desktop, Claude Code, Codex, Cursor and Antigravity. These launch `uvcpipe mcp` in normal hardware mode. **Emergency release is live by default** in this mode. Key, type and mouse calls default to preview. Remove any old `UVCPIPE_LICENSE_KEY=OPTIONAL_PRO_LICENSE_KEY` placeholder to preserve local activation.
 
-## Hardware Reports & Exit Codes
+Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.mcpb). Leave the optional key blank for free use or an existing activation.
 
-Tested a specific HDMI capture dongle (MS2109, MS2130, ShadowCast, Cam Link) or CH9329 cable? Share your `uvcpipe probe --json` output in [Hardware Compatibility Issues](https://github.com/raydeoliveira/uvcpipe/issues/new?template=hardware-report.md).
+[Agent skill](SKILL.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/uvcpipe)
 
-Run `uvcpipe --describe` or inspect [SKILL.md](SKILL.md) for JSON schemas. Exit codes: `0` ok, `1` runtime/I/O error, `2` usage/validation/non-TTY, `3` hardware unavailable, `4` permission/symlink denied, `5` Pro license required for live HID, `130` interrupted (`SIGINT`/`SIGTERM`) after HID release.
+[![UVCpipe MCP server score](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/uvcpipe)
 
-## License & Security
+## Verify a download
 
-- License: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Free Core Eyes + `$19` Pro Live HID via [Polar.sh](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c); `-DOSS_EDITION` compile switch unlocks all capabilities offline)
-- Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository: [MIT License](LICENSE)
-- Security policy: [SECURITY.md](SECURITY.md)
+Download a file and its checksum list from [v0.3.0](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0). Compare the SHA-256 result with the exact filename before extracting or opening it.
+
+| Platform | File | List |
+| --- | --- | --- |
+| Apple Silicon CLI | [uvcpipe-0.3.0-macos14-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.tar.gz) | [SHA256SUMS-macos14.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS-macos14.txt) |
+| Apple Silicon Claude Desktop | [uvcpipe-0.3.0-macos14-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.mcpb) | [SHA256SUMS-macos14.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS-macos14.txt) |
+| Linux x86_64 | [uvcpipe-0.3.0-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-linux-x86_64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt) |
+| Windows x86_64 | [uvcpipe-0.3.0-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt) |
+
+- **Mac** — `shasum -a 256 -c SHA256SUMS-macos14.txt --ignore-missing`. Confirm your file reports `OK`. The rebuilt binary is ad-hoc signed, with a macOS 14.0 deployment target. Simulation ran on macOS 27.3. Execution on macOS 14 and physical hardware remain unverified.
+- **Linux** — `sha256sum -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`.
+- **Windows** — `Get-FileHash .\uvcpipe-0.3.0-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
+
+For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,024 bytes on Apple Silicon, 228,256 bytes on Linux and 224,768 bytes on Windows.
+
+## Safety and exit codes
+
+Live commands verify the CH9329 before sending input. Non-interactive live input requires `--yes`. On interruption UVCpipe attempts release. If release wasn’t confirmed, use `uvcpipe release-all --port "SERIAL_PORT"` with the verified port. Emergency release is free.
+
+Run `uvcpipe --help` for commands or `uvcpipe --describe` for structured metadata. Exit codes are `0` success, `1` runtime or I/O, `2` usage or confirmation, `3` unavailable hardware, `4` permission denied, `5` license required or invalid and `130` interrupted.
+
+## Uninstall and support
+
+On an activated machine, run `uvcpipe license deactivate --json` before removal to free the activation. Remove the MCP entry in your client, then run `brew uninstall uvcpipe` or delete the manually extracted files. Delete any saved frames you no longer need.
+
+[Hardware reports](https://github.com/raydeoliveira/uvcpipe/issues/new?template=hardware-report.md) should include the card model and OS. Redact serial numbers, paths and identifiers before sharing diagnostic output.
+
+[Binary license](https://github.com/raydeoliveira/uvcpipe/blob/main/COMMERCIAL_LICENSE.md) · [Public repository license](https://github.com/raydeoliveira/uvcpipe/blob/main/LICENSE) · [Security policy](SECURITY.md)

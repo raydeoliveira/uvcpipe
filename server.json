@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos-arm64.mcpb",
+      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.mcpb",
       "version": "0.3.0",
-      "fileSha256": "3620a851c4f8973997288ed984c9a0a4ca1dc39f73d70993a897e076a3b1de3f",
+      "fileSha256": "1c1a5b4e77069f1726f7d0dd3c8f55b2595a6e4d449e68d096d8c68da3dd62c5",
       "transport": {
         "type": "stdio"
       },

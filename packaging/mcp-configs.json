@@ -3,27 +3,21 @@
     "mcpServers": {
       "uvcpipe": {
         "command": "uvcpipe",
-        "args": ["mcp"],
-        "env": {
-          "UVCPIPE_LICENSE_KEY": "OPTIONAL_PRO_LICENSE_KEY"
-        }
+        "args": ["mcp"]
       }
     }
   },
   "claude_code": {
-    "command": "claude mcp add uvcpipe -e UVCPIPE_LICENSE_KEY=OPTIONAL_PRO_LICENSE_KEY -- uvcpipe mcp"
+    "command": "claude mcp add uvcpipe -- uvcpipe mcp"
   },
   "codex": {
-    "toml_snippet": "[mcp_servers.uvcpipe]\ncommand = \"uvcpipe\"\nargs = [\"mcp\"]\nenv = { UVCPIPE_LICENSE_KEY = \"OPTIONAL_PRO_LICENSE_KEY\" }"
+    "toml_snippet": "[mcp_servers.uvcpipe]\ncommand = \"uvcpipe\"\nargs = [\"mcp\"]"
   },
   "cursor": {
     "mcpServers": {
       "uvcpipe": {
         "command": "uvcpipe",
-        "args": ["mcp"],
-        "env": {
-          "UVCPIPE_LICENSE_KEY": "OPTIONAL_PRO_LICENSE_KEY"
-        }
+        "args": ["mcp"]
       }
     }
   },
@@ -31,10 +25,7 @@
     "mcpServers": {
       "uvcpipe": {
         "command": "uvcpipe",
-        "args": ["mcp"],
-        "env": {
-          "UVCPIPE_LICENSE_KEY": "OPTIONAL_PRO_LICENSE_KEY"
-        }
+        "args": ["mcp"]
       }
     }
   }
