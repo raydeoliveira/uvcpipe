@@ -8,7 +8,7 @@
 - `uvcpipe --describe` lists the 9 commands, 30 flags and supported MCP versions. `uvcpipe mcp` speaks JSON-RPC 2.0 over stdio. Key, type and mouse default to preview. Emergency release is live by default. Use `uvcpipe mcp --dry-run` to preview all HID calls.
 
 ## Install & Licensing
-- Run `brew install raydeoliveira/tap/uvcpipe` on macOS arm64 or Linux x86_64. Version 0.3.1 targets macOS 14.0 on Apple Silicon.
+- Run `brew install raydeoliveira/tap/uvcpipe` on macOS arm64 or Linux x86_64. Version 0.3.2 targets macOS 14.0 on Apple Silicon.
 - Free Core (no license required): `probe`, `capture`, `view`, `release-all`/`restore`, `license`, `--dry-run` HID previews, read-only/dry-run `mcp`, `--describe`, `--help`, `--version`.
 - [Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) costs $19 once for live key, type and mouse input. Activate once with `uvcpipe license activate --json` using a privately supplied `UVCPIPE_LICENSE_KEY`. Omit `UVCPIPE_LICENSE_KEY` for free use or an existing activation.
 

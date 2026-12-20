@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/uvcpipe",
   "title": "uvcpipe",
   "description": "Bare-metal BIOS/OS KVM eyes & hands: USB UVC HDMI capture (MS2109/MS2130) + CH9329 HID MCP server.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "websiteUrl": "https://github.com/raydeoliveira/uvcpipe",
   "repository": {
     "url": "https://github.com/raydeoliveira/uvcpipe",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-macos-arm64.mcpb",
-      "version": "0.3.1",
-      "fileSha256": "1e014d06b6be0a909ca5de8a0db5fc319168663aa39ddfedda63028a877f8fc1",
+      "identifier": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.2/uvcpipe-0.3.2-macos-arm64.mcpb",
+      "version": "0.3.2",
+      "fileSha256": "1fa81afeaebf8937033265d43423d83720b0e5f983d4c65fa53b64e55c464dbf",
       "transport": {
         "type": "stdio"
       },
