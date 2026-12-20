@@ -11,11 +11,11 @@ UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 L
 | Save a test image or try the viewer | Just the CLI in simulation mode | Free |
 | Save a real frame, watch live video or let an MCP client inspect the display | A UVC HDMI capture card and camera access on the host | Free |
 | Preview keyboard and mouse packets | The CLI or an MCP client in dry-run mode | Free |
-| Send real key presses or mouse movements | A CH9329 USB-serial HID cable and serial access | [Pro, $19 once](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) |
+| Send real key presses or mouse movements | A CH9329 USB-serial HID cable and serial access | [Pro, $19 once](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=github&utm_medium=listing&utm_campaign=uvcpipe&utm_content=readme) |
 
 The viewer only displays video on the host computer. It has no remote login or power controls. A capture card alone can’t send keystrokes.
 
-Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). [Can your setup send F2?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#en/f2) The check runs in your browser without accessing your devices. A Pro key works with the [current GitHub download](https://github.com/raydeoliveira/uvcpipe/releases/latest).
+Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). [Can your setup send F2?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=github#en/f2) The check runs in your browser without accessing your devices. A Pro key works with the [current GitHub download](https://github.com/raydeoliveira/uvcpipe/releases/latest).
 
 ## Get a picture without hardware
 
@@ -82,7 +82,7 @@ uvcpipe key --keys f2 --sim --dry-run --json
 
 For real input, connect the CH9329 serial side to the host and the HID side to the target. Confirm the correct serial port before using `uvcpipe probe --port "SERIAL_PORT" --json`. This sends a device information request. Check for `verified: true` and `usb_connected: true` in `data.hid_devices`. UVCpipe expects Mode 0 at 9600 baud by default.
 
-[Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) covers up to three activations. With your key supplied privately through `UVCPIPE_LICENSE_KEY`, run `uvcpipe license activate --json`, then `uvcpipe license status --json`. Keep keys out of chat and client configs. Cached activation works offline for up to 14 days.
+[Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=github&utm_medium=listing&utm_campaign=uvcpipe&utm_content=readme) covers up to three activations. With your key supplied privately through `UVCPIPE_LICENSE_KEY`, run `uvcpipe license activate --json`, then `uvcpipe license status --json`. Keep keys out of chat and client configs. Cached activation works offline for up to 14 days.
 
 For a live key press, check the target screen first. Use `uvcpipe key --help` to choose a key and specify the verified serial port. A key press can change what happens on the target. An emergency release clears held inputs but can’t undo an action.
 

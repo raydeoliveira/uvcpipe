@@ -71,7 +71,7 @@ For a real capture, confirm the intended HDMI card by its `device_id` from `data
   - `mcp`: `[--sim] [--fixture <path>] [--dry-run]` (`--dry-run` forces `dry_run: true` for all MCP HID calls)
 
 ## Commercial Licensing (Polar.sh — Required Only for Live HID Writes)
-Checkout ($19 one-time, `UVCP` key prefix, 3 activations): <https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c>
+Checkout ($19 one-time, `UVCP` key prefix, 3 activations): <https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=github&utm_medium=listing&utm_campaign=uvcpipe&utm_content=skill>
 ```bash
 uvcpipe license status --json
 uvcpipe license activate --json
