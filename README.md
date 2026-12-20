@@ -15,7 +15,7 @@ UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 L
 
 The viewer only displays video on the host computer. It has no remote login or power controls. A capture card alone can’t send keystrokes.
 
-Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). A capture card alone carries video. A Pro key works with the [current GitHub download](https://github.com/raydeoliveira/uvcpipe/releases/latest).
+Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). [Can your setup send F2?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#en/f2) The check runs in your browser without accessing your devices. A Pro key works with the [current GitHub download](https://github.com/raydeoliveira/uvcpipe/releases/latest).
 
 ## Get a picture without hardware
 
