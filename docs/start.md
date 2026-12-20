@@ -1,0 +1,73 @@
+# UVCpipe · HDMI / USB
+
+[English](../README.md) · [简体中文](#zh-cn) · [Español](#es) · [Português (Brasil)](#pt-br) · [Français](#fr) · [العربية](#ar)
+
+<a id="zh-cn"></a>
+
+## 简体中文
+
+用 Homebrew 在 Apple 芯片 Mac 或 x86_64 Linux 上安装。Windows x86_64 用户请下载并解压 [ZIP](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip)，跳过第一行，在 PowerShell 中用 `.\uvcpipe.exe` 代替 `uvcpipe`。
+
+```sh
+brew install raydeoliveira/tap/uvcpipe
+uvcpipe probe --sim --json
+uvcpipe view --sim --port 0
+```
+
+在本机浏览器打开终端打印的 `http://127.0.0.1` 地址（包含端口），应能看到彩条。按 Ctrl+C 停止。要查看真实采集卡，请运行 `uvcpipe probe --json`。采集免费。发送按键需要 CH9329 线缆和 Pro 许可证。
+
+<a id="es"></a>
+
+## Español
+
+Usa Homebrew en un Mac con chip de Apple o en Linux x86_64. En Windows x86_64, extrae el [ZIP](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip), omite la primera línea y sustituye `uvcpipe` por `.\uvcpipe.exe` en PowerShell.
+
+```sh
+brew install raydeoliveira/tap/uvcpipe
+uvcpipe probe --sim --json
+uvcpipe view --sim --port 0
+```
+
+Abre en este equipo la dirección `http://127.0.0.1` que aparece en la terminal, incluido el puerto. Verás barras de colores. Pulsa Ctrl+C para salir. Ejecuta `uvcpipe probe --json` para buscar una capturadora HDMI real. La captura es gratuita. Para enviar pulsaciones necesitas un cable CH9329 y una licencia Pro.
+
+<a id="pt-br"></a>
+
+## Português (Brasil)
+
+Use o Homebrew em um Mac com chip da Apple ou no Linux x86_64. No Windows x86_64, extraia o [ZIP](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip), pule a primeira linha e substitua `uvcpipe` por `.\uvcpipe.exe` no PowerShell.
+
+```sh
+brew install raydeoliveira/tap/uvcpipe
+uvcpipe probe --sim --json
+uvcpipe view --sim --port 0
+```
+
+Abra no navegador deste computador o endereço `http://127.0.0.1` com a porta indicada no terminal. Você verá barras coloridas. Pressione Ctrl+C para parar. Use `uvcpipe probe --json` para localizar a placa de captura HDMI. A captura é gratuita. O envio de teclas exige um cabo CH9329 e uma licença Pro.
+
+<a id="fr"></a>
+
+## Français
+
+Utilisez Homebrew sur Mac à puce Apple ou Linux x86_64. Sous Windows x86_64, décompressez le [ZIP](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip), sautez la première ligne et remplacez `uvcpipe` par `.\uvcpipe.exe` dans PowerShell.
+
+```sh
+brew install raydeoliveira/tap/uvcpipe
+uvcpipe probe --sim --json
+uvcpipe view --sim --port 0
+```
+
+Ouvrez sur cet ordinateur l’adresse `http://127.0.0.1` affichée dans le terminal, port compris. Vous verrez des barres de couleur. Arrêtez avec Ctrl+C. Utilisez `uvcpipe probe --json` pour repérer une carte de capture HDMI. La capture est gratuite. L’envoi de frappes nécessite un câble CH9329 et une licence Pro.
+
+<a id="ar"></a>
+
+## العربية
+
+استخدم Homebrew على جهاز Mac بمعالج Apple أو على Linux x86_64. على Windows x86_64 فك ضغط [ملف ZIP](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip) وتجاوز السطر الأول واستبدل `uvcpipe` بالأمر `.\uvcpipe.exe` في PowerShell.
+
+```sh
+brew install raydeoliveira/tap/uvcpipe
+uvcpipe probe --sim --json
+uvcpipe view --sim --port 0
+```
+
+افتح في متصفح هذا الجهاز عنوان `http://127.0.0.1` مع رقم المنفذ الظاهر في الطرفية. ستظهر أشرطة ملونة. اضغط Ctrl+C للإيقاف. استخدم `uvcpipe probe --json` للعثور على بطاقة التقاط HDMI. التقاط الفيديو مجاني. يتطلب إرسال ضغطات المفاتيح كابل CH9329 وترخيص Pro.

@@ -11,7 +11,7 @@ description: >-
 
 ## Install and verify the CLI
 
-Use Homebrew on Apple Silicon macOS or x86_64 Linux. On Mac, use Homebrew revision `0.3.0_1` or the v0.3.0 files marked `macos14`. The rebuild targets macOS 14.0 and was tested in simulation on macOS 27.3. The original Mac files require 27.2. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip). The [release page](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0) includes downloads for all three platforms and SHA-256 checksums.
+Use Homebrew on Apple Silicon macOS or x86_64 Linux. The Mac build targets macOS 14.0. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip). The [release page](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.1) includes downloads for all three platforms and SHA-256 checksums.
 
 ```bash
 brew install raydeoliveira/tap/uvcpipe

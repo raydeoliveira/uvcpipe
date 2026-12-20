@@ -2,7 +2,9 @@
 
 UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 Linux PC or x86_64 Windows PC. You can see a second computer’s boot screen even before its operating system starts.
 
-[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Downloads](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0) · [MCP client setup](#connect-an-mcp-client)
+[简体中文](docs/start.md#zh-cn) · [Español](docs/start.md#es) · [Português (Brasil)](docs/start.md#pt-br) · [Français](docs/start.md#fr) · [العربية](docs/start.md#ar)
+
+[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Downloads](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.1) · [MCP client setup](#connect-an-mcp-client)
 
 | Task | What you need | Cost for UVCpipe |
 | --- | --- | --- |
@@ -21,9 +23,9 @@ The viewer only displays video on the host computer. It has no remote login or p
 brew install raydeoliveira/tap/uvcpipe
 ```
 
-On Apple Silicon, Homebrew revision `0.3.0_1` targets macOS 14.0. If you already have the original build, run `brew update` and `brew upgrade raydeoliveira/tap/uvcpipe`. The original v0.3.0 Mac downloads require macOS 27.2. Choose the files marked `macos14` for the rebuild.
+On Apple Silicon, version `0.3.1` targets macOS 14.0. To update an existing installation, run `brew update` followed by `brew upgrade raydeoliveira/tap/uvcpipe`.
 
-**Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
+**Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
 
 In a new folder, run these commands to generate a test card locally. No license key is needed.
 
@@ -32,7 +34,7 @@ uvcpipe probe --sim --json
 uvcpipe capture --sim --width 160 --height 90 --format jpeg --out preview.jpg --json
 ```
 
-Look for `sim-uvc-0` in `data.uvc_devices`. Open `preview.jpg` to see the color bars. This is the v0.3.0 result on Apple Silicon.
+Look for `sim-uvc-0` in `data.uvc_devices`. Open `preview.jpg` to see the color bars. This is the v0.3.1 result on Apple Silicon.
 
 ![Simulated 160 by 90 HDMI test card with vertical color bars](docs/simulated-hdmi-160x90.jpg)
 
@@ -45,6 +47,8 @@ For the browser viewer, run this command and open the printed `http://127.0.0.1`
 ```sh
 uvcpipe view --sim --port 0
 ```
+
+The viewer follows your browser language. You can switch languages while the stream is open, save a JPEG or use full screen. If the status request fails or the frame counter stalls, the image dims. Choose **Reconnect** to try again.
 
 The simulation tests the software. Your first real frame is the check that the card works.
 
@@ -92,7 +96,7 @@ Ask the agent to call `uvcpipe_capture_frame` with `{"sim":true,"width":160,"hei
 
 [Client configurations](https://github.com/raydeoliveira/uvcpipe/blob/main/packaging/mcp-configs.json) include Claude Desktop, Claude Code, Codex, Cursor and Antigravity. These launch `uvcpipe mcp` in normal hardware mode. **Emergency release is live by default** in this mode. Key, type and mouse calls default to preview. Remove any old `UVCPIPE_LICENSE_KEY=OPTIONAL_PRO_LICENSE_KEY` placeholder to preserve local activation.
 
-Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.mcpb). Leave the optional key blank for free use or an existing activation.
+Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-macos-arm64.mcpb). Leave the optional key blank for free use or an existing activation.
 
 [Agent skill](SKILL.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/uvcpipe)
 
@@ -100,20 +104,20 @@ Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](htt
 
 ## Verify a download
 
-Download a file and its checksum list from [v0.3.0](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.0). Compare the SHA-256 result with the exact filename before extracting or opening it.
+Download a file and its checksum list from [v0.3.1](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.1). Compare the SHA-256 result with the exact filename before extracting or opening it.
 
 | Platform | File | List |
 | --- | --- | --- |
-| Apple Silicon CLI | [uvcpipe-0.3.0-macos14-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.tar.gz) | [SHA256SUMS-macos14.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS-macos14.txt) |
-| Apple Silicon Claude Desktop | [uvcpipe-0.3.0-macos14-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-macos14-arm64.mcpb) | [SHA256SUMS-macos14.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS-macos14.txt) |
-| Linux x86_64 | [uvcpipe-0.3.0-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-linux-x86_64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt) |
-| Windows x86_64 | [uvcpipe-0.3.0-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/uvcpipe-0.3.0-windows-x86_64.zip) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.0/SHA256SUMS.txt) |
+| Apple Silicon CLI | [uvcpipe-0.3.1-macos-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-macos-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/SHA256SUMS.txt) |
+| Apple Silicon Claude Desktop | [uvcpipe-0.3.1-macos-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-macos-arm64.mcpb) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/SHA256SUMS.txt) |
+| Linux x86_64 | [uvcpipe-0.3.1-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-linux-x86_64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/SHA256SUMS.txt) |
+| Windows x86_64 | [uvcpipe-0.3.1-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/SHA256SUMS.txt) |
 
-- **Mac** — `shasum -a 256 -c SHA256SUMS-macos14.txt --ignore-missing`. Confirm your file reports `OK`. The rebuilt binary is ad-hoc signed, with a macOS 14.0 deployment target. Simulation ran on macOS 27.3. Execution on macOS 14 and physical hardware remain unverified.
+- **Mac** — `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`. The binary is ad-hoc signed, with a macOS 14.0 deployment target. Simulation ran on macOS 27.3. Execution on macOS 14 and physical hardware remain unverified.
 - **Linux** — `sha256sum -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`.
-- **Windows** — `Get-FileHash .\uvcpipe-0.3.0-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
+- **Windows** — `Get-FileHash .\uvcpipe-0.3.1-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
 
-For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,024 bytes on Apple Silicon, 228,256 bytes on Linux and 224,768 bytes on Windows.
+For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 268,464 bytes on Apple Silicon, 239,832 bytes on Linux and 228,864 bytes on Windows.
 
 ## Safety and exit codes
 

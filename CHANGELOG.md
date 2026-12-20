@@ -1,5 +1,11 @@
 # Changelog — uvcpipe
 
+## 0.3.1 — 2026-12-19
+
+- The local viewer follows the browser language with a manual selector for English, Simplified Chinese, Spanish, Brazilian Portuguese, French, German, Russian, Japanese, Korean and Arabic. Use full screen or save a JPEG without a license key.
+- A failed status request or stalled frame counter dims the last image and offers reconnection. The viewer loads its script from the same loopback server. The viewer keeps the video on the host.
+- The archives and Mac MCP bundle include the [multilingual quick start](docs/start.md) and a simulated test image.
+
 ## 0.3.0 Mac packaging revision 1
 
 - The Apple Silicon CLI and Claude Desktop bundle marked `macos14` target macOS 14.0. The original v0.3.0 files require 27.2. Homebrew revision `0.3.0_1` selects the rebuild on Mac. Linux and Windows downloads are unchanged.
