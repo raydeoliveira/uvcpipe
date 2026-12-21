@@ -1,5 +1,9 @@
 # Changelog — uvcpipe
 
+## 0.3.3 (2026-12-21)
+
+- UVCpipe marks Pro checkout links from the CLI with `utm_source=cli`. The link contains no device information. Live CH9329 input still costs $19 once.
+
 ## 0.3.1 — 2026-12-19
 
 - The local viewer follows the browser language with a manual selector for English, Simplified Chinese, Spanish, Brazilian Portuguese, French, German, Russian, Japanese, Korean and Arabic. Use full screen or save a JPEG without a license key.
