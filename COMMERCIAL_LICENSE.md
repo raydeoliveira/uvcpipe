@@ -9,6 +9,10 @@ official copies of that version, including previously downloaded archives
 and the MCP bundle. It supersedes the Free Core and Commercial Pro feature
 lists in the Version 1.0 agreement included with those copies.
 
+The Free Core and Commercial Pro terms below also apply to all official
+UVCpipe 0.3.x releases, including previously downloaded archives and
+MCP bundles.
+
 (a) Free Core Tier. You may use device probing (probe), local HDMI frame
     capture from a USB UVC device or simulation (capture), and the
     localhost MJPEG viewer (view) without a license key. This tier also
