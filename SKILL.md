@@ -99,4 +99,4 @@ Probe, capture, input previews and emergency release work without a license. Key
 - **Limits**: Verified with `--sim`, `--fixture`, loopback HTTP/TCP mocks, PTY signals, and ASan/UBSan suites across macOS `arm64`, Linux `x86_64`, and Windows `x86_64` CI; physical USB UVC dongles and CH9329 cables require host OS camera/serial permissions.
 
 ## Exit Codes
-- `0` ok | `1` runtime/I/O error | `2` usage/validation/non-TTY confirm required | `3` hardware unavailable | `4` OS permission or symlink (`lstat`) denied | `5` Pro license required for live HID (bypassed in `-DOSS_EDITION`) | `130` interrupted (`SIGINT`/`SIGTERM`) after HID release
+- `0` ok | `1` runtime/I/O error | `2` usage/validation/non-TTY confirm required | `3` hardware unavailable | `4` OS permission or symlink (`lstat`) denied | `5` Pro license required for live HID | `130` interrupted (`SIGINT`/`SIGTERM`) after HID release
