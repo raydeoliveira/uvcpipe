@@ -2,6 +2,8 @@
 
 UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 Linux PC or x86_64 Windows PC. You can see a second computer’s boot screen even before its operating system starts.
 
+**Android** · [Download the free HDMI viewer](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-android.apk) · [Check phone support and the signing certificate](docs/android.md). Android 9 or later must expose the card as an external Camera2 input. The viewer has no remote control or audio. Physical phone and card combinations remain untested.
+
 [模拟 HDMI 采集卡](docs/start.md#zh-cn) · [Simular una capturadora HDMI](docs/start.md#es) · [Simular uma placa de captura HDMI](docs/start.md#pt-br) · [Simuler une carte de capture HDMI](docs/start.md#fr) · [محاكاة بطاقة التقاط HDMI](docs/start.md#ar)
 
 [Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Downloads](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) · [MCP client setup](#connect-an-mcp-client)
