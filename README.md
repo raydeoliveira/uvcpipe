@@ -59,13 +59,31 @@ The simulation tests the software. Your first real frame is the check that the c
 ## Connect an HDMI capture card
 
 1. Connect the target computer’s HDMI output to the capture card’s HDMI input. Plug the USB end into the host running UVCpipe.
-2. Run `uvcpipe probe --json`. Find the card by name under `data.uvc_devices`. Copy its `device_id`.
+2. Disconnect unrelated serial devices. The 0.3.3 probe also checks serial ports for a CH9329. On Windows, use the [PowerShell steps](#windows-powershell) below. On Mac or Linux, run `uvcpipe probe --json`. Find the card by name under `data.uvc_devices` and copy its `device_id`.
 3. Replace `CARD_ID` below with that value, keeping the quotes. These commands read from the selected device. The first saves a frame. The second shows the live feed.
 
 ```sh
 uvcpipe capture --device "CARD_ID" --format jpeg --out screen.jpg --json
 uvcpipe view --device "CARD_ID" --port 0
 ```
+
+### Windows PowerShell
+
+Open PowerShell in the extracted folder. Disconnect unrelated serial devices before running the probe. This version also checks serial ports for a CH9329.
+
+```powershell
+(.\uvcpipe.exe probe --json | ConvertFrom-Json).data.uvc_devices | Format-List name,device_id
+```
+
+Pick the HDMI card by name. The list may include your webcam. Replace `CARD_ID` with the complete `device_id` shown by PowerShell. Keep the single quotes. Copying from raw JSON can double the backslashes.
+
+```powershell
+.\uvcpipe.exe view --device 'CARD_ID' --port 0
+```
+
+Open the local address printed by the viewer. Press Ctrl+C in PowerShell to stop.
+
+### Troubleshooting
 
 | Symptom | Next check |
 | --- | --- |
@@ -82,7 +100,9 @@ This simulates pressing and releasing F2. It sends zero packets. Look for `"tx_p
 uvcpipe key --keys f2 --sim --dry-run --json
 ```
 
-For real input, connect the CH9329 serial side to the host and the HID side to the target. Confirm the correct serial port before using `uvcpipe probe --port "SERIAL_PORT" --json`. This sends a device information request. Check for `verified: true` and `usb_connected: true` in `data.hid_devices`. UVCpipe expects Mode 0 at 9600 baud by default.
+For real input, connect the CH9329 serial side to the host and the HID side to the target. Confirm the correct serial port before using `uvcpipe probe --port "SERIAL_PORT" --json`. This sends a device information request. Check for `verified: true` and `usb_connected: true` in `data.hid_devices`. UVCpipe expects Mode 0 at 9600 baud by default. Use the cable’s configured rate with `--baud`. A simulated result has `sim: true`.
+
+**I can see the BIOS, but F2 does nothing.** Try a wired keyboard on the same USB port. Check which key opens setup and when to press it. Even a verified bridge can’t tell you whether the firmware accepts F2. [Check the connection before buying Pro](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=github#en/f2). I haven’t tested live input on a physical CH9329.
 
 [Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=github&utm_medium=listing&utm_campaign=uvcpipe&utm_content=readme&utm_term=en) covers up to three activations. With your key supplied privately through `UVCPIPE_LICENSE_KEY`, run `uvcpipe license activate --json`, then `uvcpipe license status --json`. Keep keys out of chat and client configs. Cached activation works offline for up to 14 days.
 
