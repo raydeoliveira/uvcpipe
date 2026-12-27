@@ -1,5 +1,7 @@
 # UVCpipe · HDMI capture and local USB KVM
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-raydeoliveira-uvcpipe-370e4918/badge.svg)](https://www.tensorblock.co/mcp/servers/github-raydeoliveira-uvcpipe-370e4918)
+
 UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 Linux PC or x86_64 Windows PC. You can see a second computer’s boot screen even before its operating system starts.
 
 **Android** · [Download the free HDMI viewer](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-android.apk) · [Check phone support and the signing certificate](https://github.com/raydeoliveira/uvcpipe/blob/main/docs/android.md). Android 9 or later must expose the card as an external Camera2 input. The viewer has no remote control or audio. Physical phone and card combinations remain untested.
