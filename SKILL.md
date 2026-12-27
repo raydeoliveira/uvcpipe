@@ -11,7 +11,7 @@ description: >-
 
 ## Install and verify the CLI
 
-Use Homebrew on Apple Silicon macOS or x86_64 Linux. The Mac build targets macOS 14.0. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip). The [release page](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) includes downloads for all three platforms and SHA-256 checksums.
+Use Homebrew on Apple Silicon macOS or x86_64 Linux. The Mac build targets macOS 14.0. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip). Use the SHA-256 list for your platform. [Mac 0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4) and [Linux and Windows 0.3.3](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) have separate downloads.
 
 ```bash
 brew install raydeoliveira/tap/uvcpipe
@@ -20,7 +20,7 @@ brew install raydeoliveira/tap/uvcpipe
 Begin with `uvcpipe probe --sim --json` to check the install without a camera or dongle. The simulated capture device appears as `sim-uvc-0` in `data.uvc_devices`. Run `uvcpipe --describe` for the command and flag schemas.
 
 ## Safe Probe, Capture & Live Viewer Workflow (Free Core)
-1. Check the installation with simulated devices first. Only run `uvcpipe probe --json` on attached hardware with the user’s agreement.
+1. Start with simulated devices. Get the user’s agreement before checking attached hardware. If `uvcpipe --describe` lists `--video-only`, use `uvcpipe probe --video-only --json` to list cameras without opening serial ports. The Mac CLI added this flag in 0.3.4. Linux and Windows 0.3.3 lack it. Never fall back silently to `uvcpipe probe --json`. It sends CH9329 information requests to candidate serial ports.
    ```bash
    uvcpipe probe --sim --json
    uvcpipe probe --device sim-uvc-0 --port sim-ch9329-0 --baud 9600 --sim --json
@@ -60,7 +60,7 @@ For a real capture, confirm the intended HDMI card by its `device_id` from `data
   - `--help` (`-h`), `--version` (`-V`), `--describe`
 - **Global flags**: `--json`, `--sim`, `--fixture <path>` (`probe`, `capture`, `view`, `mcp` only), `--dry-run` (`key`, `type`, `mouse`, `release-all`/`restore`, `mcp` only), `--yes` (`key`, `type`, `mouse`, `release-all`/`restore` only).
 - **Subcommands**:
-  - `probe`: `[--device <id>] [--port <serial_path>] [--baud 9600|19200|38400|57600|115200] [--fixture <path>]`
+  - `probe`: `[--device <id>] [--video-only | [--port <serial_path>] [--baud 9600|19200|38400|57600|115200]] [--fixture <path>]`
   - `capture`: `[--device <id>] [--width <1..16384> --height <1..16384>] [--format jpeg|jpg|ppm|base64] [--out <path>] [--timeout-ms <1..3600000>] [--fixture <path>]` (`--width` and `--height` must be paired; `ppm` rejects MJPEG sources with exit `2`)
   - `view`: `[--device <id>] [--bind 127.0.0.1|localhost] [--port <0..65535>] [--width <w> --height <h>] [--max-frames <n>] [--timeout-ms <ms>] [--fixture <path>]`
   - `key`: `--keys <k1,k2,...>` `[--modifiers <m1,...>] [--hold-ms <0..60000>] [--port <serial>] [--baud <rate>] [--dry-run] [--yes]`

@@ -18,7 +18,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-在本机浏览器打开终端打印的 `http://127.0.0.1` 地址（包含端口），应能看到彩条。按 Ctrl+C 停止。要查看真实采集卡，请运行 `uvcpipe probe --json`。采集免费。发送按键需要 CH9329 线缆和 Pro 许可证。
+在本机浏览器打开终端打印的 `http://127.0.0.1` 地址（包含端口），应能看到彩条。按 Ctrl+C 停止。在 Mac 上使用 UVCpipe 0.3.4 时，运行 `uvcpipe probe --video-only --json` 可列出视频设备，不会打开串口。使用 0.3.3 时，请先断开无关的串口设备，再运行 `uvcpipe probe --json`。采集免费。发送按键需要 CH9329 线缆和 Pro 许可证。
 
 <a id="es"></a>
 
@@ -34,7 +34,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-Abre en este equipo la dirección `http://127.0.0.1` que aparece en la terminal, incluido el puerto. Verás barras de colores. Pulsa Ctrl+C para salir. Ejecuta `uvcpipe probe --json` para buscar una capturadora HDMI real. La captura es gratuita. Para enviar pulsaciones necesitas un cable CH9329 y una licencia Pro.
+Abre en este equipo la dirección `http://127.0.0.1` que aparece en la terminal, incluido el puerto. Verás barras de colores. Pulsa Ctrl+C para salir. En Mac con UVCpipe 0.3.4, busca la capturadora con `uvcpipe probe --video-only --json` sin abrir los puertos serie. En la versión 0.3.3, desconecta los demás dispositivos serie antes de ejecutar `uvcpipe probe --json`. La captura es gratuita. Para enviar pulsaciones necesitas un cable CH9329 y una licencia Pro.
 
 <a id="pt-br"></a>
 
@@ -50,7 +50,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-Abra no navegador deste computador o endereço `http://127.0.0.1` com a porta indicada no terminal. Você verá barras coloridas. Pressione Ctrl+C para parar. Use `uvcpipe probe --json` para localizar a placa de captura HDMI. A captura é gratuita. O envio de teclas exige um cabo CH9329 e uma licença Pro.
+Abra no navegador deste computador o endereço `http://127.0.0.1` com a porta indicada no terminal. Você verá barras coloridas. Pressione Ctrl+C para parar. No Mac com UVCpipe 0.3.4, use `uvcpipe probe --video-only --json` para localizar a placa sem abrir as portas seriais. Na versão 0.3.3, desconecte os outros dispositivos seriais antes de executar `uvcpipe probe --json`. A captura é gratuita. O envio de teclas exige um cabo CH9329 e uma licença Pro.
 
 <a id="fr"></a>
 
@@ -66,7 +66,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-Ouvrez sur cet ordinateur l’adresse `http://127.0.0.1` affichée dans le terminal, port compris. Vous verrez des barres de couleur. Arrêtez avec Ctrl+C. Utilisez `uvcpipe probe --json` pour repérer une carte de capture HDMI. La capture est gratuite. L’envoi de frappes nécessite un câble CH9329 et une licence Pro.
+Ouvrez sur cet ordinateur l’adresse `http://127.0.0.1` affichée dans le terminal, port compris. Vous verrez des barres de couleur. Arrêtez avec Ctrl+C. Sur Mac avec UVCpipe 0.3.4, lancez `uvcpipe probe --video-only --json` pour trouver la carte sans ouvrir les ports série. Avec la version 0.3.3, débranchez les autres périphériques série avant de lancer `uvcpipe probe --json`. La capture est gratuite. L’envoi de frappes nécessite un câble CH9329 et une licence Pro.
 
 <a id="ar"></a>
 
@@ -82,4 +82,4 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-افتح في متصفح هذا الجهاز عنوان `http://127.0.0.1` مع رقم المنفذ الظاهر في الطرفية. ستظهر أشرطة ملونة. اضغط Ctrl+C للإيقاف. استخدم `uvcpipe probe --json` للعثور على بطاقة التقاط HDMI. التقاط الفيديو مجاني. يتطلب إرسال ضغطات المفاتيح كابل CH9329 وترخيص Pro.
+افتح في متصفح هذا الجهاز عنوان `http://127.0.0.1` مع رقم المنفذ الظاهر في الطرفية. ستظهر أشرطة ملونة. اضغط Ctrl+C للإيقاف. على جهاز Mac مع UVCpipe 0.3.4، استخدم `uvcpipe probe --video-only --json` للعثور على البطاقة دون فتح المنافذ التسلسلية. في الإصدار 0.3.3، افصل الأجهزة التسلسلية الأخرى قبل تشغيل `uvcpipe probe --json`. التقاط الفيديو مجاني. يتطلب إرسال ضغطات المفاتيح كابل CH9329 وترخيص Pro.

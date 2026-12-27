@@ -2,11 +2,11 @@
 
 UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 Linux PC or x86_64 Windows PC. You can see a second computer’s boot screen even before its operating system starts.
 
-**Android** · [Download the free HDMI viewer](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-android.apk) · [Check phone support and the signing certificate](docs/android.md). Android 9 or later must expose the card as an external Camera2 input. The viewer has no remote control or audio. Physical phone and card combinations remain untested.
+**Android** · [Download the free HDMI viewer](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-android.apk) · [Check phone support and the signing certificate](https://github.com/raydeoliveira/uvcpipe/blob/main/docs/android.md). Android 9 or later must expose the card as an external Camera2 input. The viewer has no remote control or audio. Physical phone and card combinations remain untested.
 
 [模拟 HDMI 采集卡](docs/start.md#zh-cn) · [Simular una capturadora HDMI](docs/start.md#es) · [Simular uma placa de captura HDMI](docs/start.md#pt-br) · [Simuler une carte de capture HDMI](docs/start.md#fr) · [محاكاة بطاقة التقاط HDMI](docs/start.md#ar)
 
-[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Downloads](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) · [MCP client setup](#connect-an-mcp-client)
+[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Mac 0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4) · [Linux and Windows 0.3.3](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) · [MCP client setup](#connect-an-mcp-client)
 
 | Task | What you need | Cost for UVCpipe |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 L
 
 The viewer only displays video on the host computer. It has no remote login or power controls. A capture card alone can’t send keystrokes.
 
-Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). [Can your setup send F2?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=github#en/f2) The check runs in your browser without accessing your devices. A Pro key works with the [current GitHub download](https://github.com/raydeoliveira/uvcpipe/releases/latest).
+Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a-key-before-buying-pro). [Can your setup send F2?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=github#en/f2) The check runs in your browser without accessing your devices. A Pro key works with the [desktop downloads](#verify-a-download).
 
 ## Get a picture without hardware
 
@@ -27,7 +27,7 @@ Before paying for keyboard or mouse control, [check the CH9329 cable](#preview-a
 brew install raydeoliveira/tap/uvcpipe
 ```
 
-On Apple Silicon, version `0.3.3` targets macOS 14.0. To update an existing installation, run `brew update` followed by `brew upgrade raydeoliveira/tap/uvcpipe`.
+On Apple Silicon, version `0.3.4` targets macOS 14.0. To update an existing installation, run `brew update` followed by `brew upgrade raydeoliveira/tap/uvcpipe`.
 
 **Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
 
@@ -38,7 +38,7 @@ uvcpipe probe --sim --json
 uvcpipe capture --sim --width 160 --height 90 --format jpeg --out preview.jpg --json
 ```
 
-Look for `sim-uvc-0` in `data.uvc_devices`. Open `preview.jpg` to see the color bars. This is the v0.3.3 result on Apple Silicon.
+Look for `sim-uvc-0` in `data.uvc_devices`. Open `preview.jpg` to see the color bars. This is the v0.3.4 result on Apple Silicon.
 
 ![Simulated 160 by 90 HDMI test card with vertical color bars](docs/simulated-hdmi-160x90.jpg)
 
@@ -59,8 +59,8 @@ The simulation tests the software. Your first real frame is the check that the c
 ## Connect an HDMI capture card
 
 1. Connect the target computer’s HDMI output to the capture card’s HDMI input. Plug the USB end into the host running UVCpipe.
-2. Disconnect unrelated serial devices. The 0.3.3 probe also checks serial ports for a CH9329. On Windows, use the [PowerShell steps](#windows-powershell) below. On Mac or Linux, run `uvcpipe probe --json`. Find the card by name under `data.uvc_devices` and copy its `device_id`.
-3. Replace `CARD_ID` below with that value, keeping the quotes. These commands read from the selected device. The first saves a frame. The second shows the live feed.
+2. On **Mac 0.3.4**, run `uvcpipe probe --video-only --json` to list video devices without opening serial ports. On **Linux or Mac 0.3.3**, disconnect unrelated serial devices before running `uvcpipe probe --json`. That command also checks serial ports for a CH9329. On **Windows**, use the [PowerShell steps](#windows-powershell) below.
+3. Find the card by name under `data.uvc_devices`. Replace `CARD_ID` below with its `device_id`, keeping the quotes. The first command saves a frame. The second shows the live feed.
 
 ```sh
 uvcpipe capture --device "CARD_ID" --format jpeg --out screen.jpg --json
@@ -120,7 +120,7 @@ Ask the agent to call `uvcpipe_capture_frame` with `{"sim":true,"width":160,"hei
 
 [Client configurations](https://github.com/raydeoliveira/uvcpipe/blob/main/packaging/mcp-configs.json) include Claude Desktop, Claude Code, Codex, Cursor and Antigravity. These launch `uvcpipe mcp` in normal hardware mode. **Emergency release is live by default** in this mode. Key, type and mouse calls default to preview. Remove any old `UVCPIPE_LICENSE_KEY=OPTIONAL_PRO_LICENSE_KEY` placeholder to preserve local activation.
 
-Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-macos-arm64.mcpb). Leave the optional key blank for free use or an existing activation.
+Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-macos-arm64.mcpb). Leave the optional key blank for free use or an existing activation.
 
 [Agent skill](SKILL.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/uvcpipe)
 
@@ -128,12 +128,12 @@ Claude Desktop on Apple Silicon can also open the [macOS 14-targeted bundle](htt
 
 ## Verify a download
 
-Download a file and its checksum list from [v0.3.3](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3). Compare the SHA-256 result with the exact filename before extracting or opening it.
+Download the file and checksum list from the same row. Compare the SHA-256 result with the exact filename before extracting or opening it.
 
 | Platform | File | List |
 | --- | --- | --- |
-| Apple Silicon CLI | [uvcpipe-0.3.3-macos-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-macos-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
-| Apple Silicon Claude Desktop | [uvcpipe-0.3.3-macos-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-macos-arm64.mcpb) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
+| Apple Silicon CLI | [uvcpipe-0.3.4-macos-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-macos-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS.txt) |
+| Apple Silicon Claude Desktop | [uvcpipe-0.3.4-macos-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-macos-arm64.mcpb) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS.txt) |
 | Linux x86_64 | [uvcpipe-0.3.3-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-linux-x86_64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
 | Windows x86_64 | [uvcpipe-0.3.3-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
 
@@ -141,7 +141,7 @@ Download a file and its checksum list from [v0.3.3](https://github.com/raydeoliv
 - **Linux** — `sha256sum -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`.
 - **Windows** — `Get-FileHash .\uvcpipe-0.3.3-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
 
-For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,120 bytes on Apple Silicon, 228,432 bytes on Linux and 233,472 bytes on Windows.
+For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,184 bytes on Apple Silicon, 228,432 bytes on Linux and 233,472 bytes on Windows.
 
 ## Safety and exit codes
 

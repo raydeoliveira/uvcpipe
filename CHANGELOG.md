@@ -1,5 +1,10 @@
 # Changelog — uvcpipe
 
+## 0.3.4 for Apple Silicon (2026-12-26)
+
+- Run `uvcpipe probe --video-only --json` to find your HDMI capture card without opening serial ports. Plain `probe` still checks for CH9329 cables. To check one cable, use `--port` with its serial port instead of `--video-only`.
+- The Mac CLI and Claude Desktop bundle include the new CLI flag. The MCP tools are unchanged. Linux, Windows and Android downloads remain at 0.3.3.
+
 ## 0.3.3 (2026-12-21)
 
 - UVCpipe marks Pro checkout links from the CLI with `utm_source=cli`. The link contains no device information. Live CH9329 input still costs $19 once.
