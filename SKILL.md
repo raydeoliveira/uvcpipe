@@ -11,7 +11,7 @@ description: >-
 
 ## Install and verify the CLI
 
-Use Homebrew on Apple Silicon macOS or x86_64 Linux. The Mac build targets macOS 14.0. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip). Use the SHA-256 list for your platform. [Mac 0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4) and [Linux and Windows 0.3.3](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) have separate downloads.
+Use Homebrew on Apple Silicon macOS or x86_64 Linux. The Mac build targets macOS 14.0. On Windows x86_64, extract `uvcpipe.exe` from the [published archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-windows-x86_64.zip). Download the checksum list for your platform from [0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4). Use `SHA256SUMS.txt` on Mac and `SHA256SUMS-linux-windows-0.3.4.txt` on Linux or Windows.
 
 ```bash
 brew install raydeoliveira/tap/uvcpipe
@@ -20,7 +20,7 @@ brew install raydeoliveira/tap/uvcpipe
 Begin with `uvcpipe probe --sim --json` to check the install without a camera or dongle. The simulated capture device appears as `sim-uvc-0` in `data.uvc_devices`. Run `uvcpipe --describe` for the command and flag schemas.
 
 ## Safe Probe, Capture & Live Viewer Workflow (Free Core)
-1. Start with simulated devices. Get the user’s agreement before checking attached hardware. If `uvcpipe --describe` lists `--video-only`, use `uvcpipe probe --video-only --json` to list cameras without opening serial ports. The Mac CLI added this flag in 0.3.4. Linux and Windows 0.3.3 lack it. Never fall back silently to `uvcpipe probe --json`. It sends CH9329 information requests to candidate serial ports.
+1. Start with simulated devices. Get the user’s agreement before checking attached hardware. If `uvcpipe --describe` lists `--video-only`, use `uvcpipe probe --video-only --json` to list cameras without opening serial ports. The CLI added this flag in 0.3.4 on Mac, Linux and Windows. Never fall back silently to `uvcpipe probe --json`. It sends CH9329 information requests to candidate serial ports.
    ```bash
    uvcpipe probe --sim --json
    uvcpipe probe --device sim-uvc-0 --port sim-ch9329-0 --baud 9600 --sim --json

@@ -8,7 +8,7 @@
 ## Price & Billing Model
 - **$19 USD** — One-time perpetual license (`UVCP` key prefix, up to 3 activations).
 - **Checkout Link**: <https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c>
-- **Free Core Tier ("Free Eyes")** included in the single zero-dependency binary (**249,184 bytes** stripped macOS `arm64` / **228,432 bytes** stripped Linux `x86_64` / **233,472 bytes** Windows `x86_64`): `probe`, HDMI `capture`, live localhost `view` MJPEG browser KVM, `release-all`/`restore`, `license`, `--dry-run` on `key`/`type`/`mouse`, read-only/dry-run `mcp`, `--describe`, `--help`, and `--version`.
+- **Free Core Tier ("Free Eyes")** included in the single zero-dependency binary (**249,184 bytes** stripped macOS `arm64` / **239,832 bytes** stripped Linux `x86_64` / **235,008 bytes** Windows `x86_64`): `probe`, HDMI `capture`, live localhost `view` MJPEG browser KVM, `release-all`/`restore`, `license`, `--dry-run` on `key`/`type`/`mouse`, read-only/dry-run `mcp`, `--describe`, `--help`, and `--version`.
 
 ## Summary
 UVCpipe shows a second computer’s HDMI output on your host through a UVC capture card. Capture and the local viewer are free. Pro sends real keyboard and mouse input through a separate CH9329 cable. [Try a simulated frame](https://www.raymonddeoliveira.com/software/uvcpipe) or confirm your hardware works before purchase.
@@ -24,9 +24,9 @@ The MCP client examples use the local activation. On a headless machine you can 
 ## Included Release Downloads
 - `uvcpipe-0.3.4-macos-arm64.tar.gz` — macOS Apple Silicon binary + docs
 - `uvcpipe-0.3.4-macos-arm64.mcpb` — One-click macOS MCP Bundle (`manifest_version: "0.3"`)
-- `uvcpipe-0.3.3-linux-x86_64.tar.gz` — Linux `x86_64` binary + `99-uvcpipe.rules` udev rules + docs
-- `uvcpipe-0.3.3-windows-x86_64.zip` — Windows `x86_64` (`uvcpipe.exe`) + docs
-- `SHA256SUMS.txt` — use the list for the corresponding release
+- `uvcpipe-0.3.4-linux-x86_64.tar.gz` — Linux `x86_64` binary + `99-uvcpipe.rules` udev rules + docs
+- `uvcpipe-0.3.4-windows-x86_64.zip` — Windows `x86_64` (`uvcpipe.exe`) + docs
+- `SHA256SUMS.txt` for Mac and `SHA256SUMS-linux-windows-0.3.4.txt` for Linux and Windows
 
 ## Free Core vs. Pro Comparison
 

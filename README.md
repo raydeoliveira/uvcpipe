@@ -6,7 +6,7 @@ UVCpipe shows a USB HDMI capture card’s feed on an Apple Silicon Mac, x86_64 L
 
 [模拟 HDMI 采集卡](docs/start.md#zh-cn) · [Simular una capturadora HDMI](docs/start.md#es) · [Simular uma placa de captura HDMI](docs/start.md#pt-br) · [Simuler une carte de capture HDMI](docs/start.md#fr) · [محاكاة بطاقة التقاط HDMI](docs/start.md#ar)
 
-[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Mac 0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4) · [Linux and Windows 0.3.3](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3) · [MCP client setup](#connect-an-mcp-client)
+[Setup guide](https://www.raymonddeoliveira.com/software/uvcpipe) · [Desktop downloads 0.3.4](https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.4) · [MCP client setup](#connect-an-mcp-client)
 
 | Task | What you need | Cost for UVCpipe |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ brew install raydeoliveira/tap/uvcpipe
 
 On Apple Silicon, version `0.3.4` targets macOS 14.0. To update an existing installation, run `brew update` followed by `brew upgrade raydeoliveira/tap/uvcpipe`.
 
-**Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
+**Windows x86_64** users can download the [zip archive](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-windows-x86_64.zip). [Check the download](#verify-a-download) and extract it. In PowerShell, open the folder containing `uvcpipe.exe` and use `.\uvcpipe.exe` in place of `uvcpipe` below.
 
 In a new folder, run these commands to generate a test card locally. No license key is needed.
 
@@ -59,7 +59,7 @@ The simulation tests the software. Your first real frame is the check that the c
 ## Connect an HDMI capture card
 
 1. Connect the target computer’s HDMI output to the capture card’s HDMI input. Plug the USB end into the host running UVCpipe.
-2. On **Mac 0.3.4**, run `uvcpipe probe --video-only --json` to list video devices without opening serial ports. On **Linux or Mac 0.3.3**, disconnect unrelated serial devices before running `uvcpipe probe --json`. That command also checks serial ports for a CH9329. On **Windows**, use the [PowerShell steps](#windows-powershell) below.
+2. On Mac or Linux, run `uvcpipe probe --video-only --json` to list video devices without opening serial ports. On Windows, use the [PowerShell steps](#windows-powershell) below. Version 0.3.3 lacks this flag. Plain `uvcpipe probe --json` also checks serial ports for a CH9329.
 3. Find the card by name under `data.uvc_devices`. Replace `CARD_ID` below with its `device_id`, keeping the quotes. The first command saves a frame. The second shows the live feed.
 
 ```sh
@@ -69,10 +69,10 @@ uvcpipe view --device "CARD_ID" --port 0
 
 ### Windows PowerShell
 
-Open PowerShell in the extracted folder. Disconnect unrelated serial devices before running the probe. This version also checks serial ports for a CH9329.
+Open PowerShell in the extracted folder. Use the video-only probe in UVCpipe 0.3.4 to list cameras without opening serial ports.
 
 ```powershell
-(.\uvcpipe.exe probe --json | ConvertFrom-Json).data.uvc_devices | Format-List name,device_id
+(.\uvcpipe.exe probe --video-only --json | ConvertFrom-Json).data.uvc_devices | Format-List name,device_id
 ```
 
 Pick the HDMI card by name. The list may include your webcam. Replace `CARD_ID` with the complete `device_id` shown by PowerShell. Keep the single quotes. Copying from raw JSON can double the backslashes.
@@ -134,14 +134,14 @@ Download the file and checksum list from the same row. Compare the SHA-256 resul
 | --- | --- | --- |
 | Apple Silicon CLI | [uvcpipe-0.3.4-macos-arm64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-macos-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS.txt) |
 | Apple Silicon Claude Desktop | [uvcpipe-0.3.4-macos-arm64.mcpb](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-macos-arm64.mcpb) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS.txt) |
-| Linux x86_64 | [uvcpipe-0.3.3-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-linux-x86_64.tar.gz) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
-| Windows x86_64 | [uvcpipe-0.3.3-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/uvcpipe-0.3.3-windows-x86_64.zip) | [SHA256SUMS.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.3/SHA256SUMS.txt) |
+| Linux x86_64 | [uvcpipe-0.3.4-linux-x86_64.tar.gz](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-linux-x86_64.tar.gz) | [SHA256SUMS-linux-windows-0.3.4.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS-linux-windows-0.3.4.txt) |
+| Windows x86_64 | [uvcpipe-0.3.4-windows-x86_64.zip](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-windows-x86_64.zip) | [SHA256SUMS-linux-windows-0.3.4.txt](https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/SHA256SUMS-linux-windows-0.3.4.txt) |
 
 - **Mac** — `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`. The binary is ad-hoc signed, with a macOS 14.0 deployment target. Simulation ran on macOS 27.3. Execution on macOS 14 and physical hardware remain unverified.
-- **Linux** — `sha256sum -c SHA256SUMS.txt --ignore-missing`. Confirm your file reports `OK`.
-- **Windows** — `Get-FileHash .\uvcpipe-0.3.3-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
+- **Linux** — `sha256sum -c SHA256SUMS-linux-windows-0.3.4.txt --ignore-missing`. Confirm your file reports `OK`.
+- **Windows** — `Get-FileHash .\uvcpipe-0.3.4-windows-x86_64.zip -Algorithm SHA256` in PowerShell.
 
-For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,184 bytes on Apple Silicon, 228,432 bytes on Linux and 233,472 bytes on Windows.
+For a manual Mac or Linux install, extract with `tar -xzf FILENAME`, open the extracted directory and use `./uvcpipe`. The stripped binaries measure 249,184 bytes on Apple Silicon, 239,832 bytes on Linux and 235,008 bytes on Windows.
 
 ## Safety and exit codes
 
